@@ -1,0 +1,72 @@
+2026-04-23 12:00:56,136 p=28111 u=dsbear n=ansible | linux-container-2 | FAILED! => {
+    "changed": false,
+    "module_stderr": "/bin/sh: 1: /usr/bin/python3: not found\n",
+    "module_stdout": "",
+    "msg": "The module failed to execute correctly, you probably need to set the interpreter.\nSee stdout/stderr for the exact error",
+    "rc": 127
+}
+2026-04-23 12:00:56,138 p=28111 u=dsbear n=ansible | linux-container-1 | FAILED! => {
+    "changed": false,
+    "module_stderr": "/bin/sh: 1: /usr/bin/python3: not found\n",
+    "module_stdout": "",
+    "msg": "The module failed to execute correctly, you probably need to set the interpreter.\nSee stdout/stderr for the exact error",
+    "rc": 127
+}
+2026-04-23 12:00:56,148 p=28111 u=dsbear n=ansible | linux-container-3 | FAILED! => {
+    "changed": false,
+    "module_stderr": "/bin/sh: 1: /usr/bin/python3: not found\n",
+    "module_stdout": "",
+    "msg": "The module failed to execute correctly, you probably need to set the interpreter.\nSee stdout/stderr for the exact error",
+    "rc": 127
+}
+2026-04-23 13:49:10,062 p=37266 u=dsbear n=ansible | linux-container-3 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+2026-04-23 13:49:10,066 p=37266 u=dsbear n=ansible | linux-container-1 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+2026-04-23 13:49:10,094 p=37266 u=dsbear n=ansible | linux-container-2 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+2026-04-23 13:49:31,508 p=37740 u=dsbear n=ansible | linux-container-2 | CHANGED | rc=0 >>
+linux-2
+
+2026-04-23 13:49:31,546 p=37740 u=dsbear n=ansible | linux-container-1 | CHANGED | rc=0 >>
+linux-1
+
+2026-04-23 13:49:31,551 p=37740 u=dsbear n=ansible | linux-container-3 | CHANGED | rc=0 >>
+linux-3
+
+2026-04-23 13:49:47,787 p=38231 u=dsbear n=ansible | linux-container-3 | CHANGED | rc=0 >>
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         113G   62G   50G  56% /
+tmpfs            64M     0   64M   0% /dev
+shm              64M     0   64M   0% /dev/shm
+tmpfs           5.7G  8.1M  5.7G   1% /run
+tmpfs           5.7G  220K  5.7G   1% /tmp
+tmpfs           5.7G     0  5.7G   0% /run/lock
+/dev/nvme0n1p2  113G   62G   50G  56% /etc/hosts
+
+2026-04-23 13:49:47,819 p=38231 u=dsbear n=ansible | linux-container-2 | CHANGED | rc=0 >>
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         113G   62G   50G  56% /
+tmpfs            64M     0   64M   0% /dev
+shm              64M     0   64M   0% /dev/shm
+tmpfs           5.7G  8.1M  5.7G   1% /run
+tmpfs           5.7G  220K  5.7G   1% /tmp
+tmpfs           5.7G     0  5.7G   0% /run/lock
+/dev/nvme0n1p2  113G   62G   50G  56% /etc/hosts
+
+2026-04-23 13:49:47,828 p=38231 u=dsbear n=ansible | linux-container-1 | CHANGED | rc=0 >>
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         113G   62G   50G  56% /
+tmpfs            64M     0   64M   0% /dev
+shm              64M     0   64M   0% /dev/shm
+tmpfs           5.7G  8.1M  5.7G   1% /run
+tmpfs           5.7G  220K  5.7G   1% /tmp
+tmpfs           5.7G     0  5.7G   0% /run/lock
+/dev/nvme0n1p2  113G   62G   50G  56% /etc/hosts
+

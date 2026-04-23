@@ -78,7 +78,7 @@ fi
 
 # Сборка базового образа
 log_info "Сборка базового образа Linux..."
-docker-compose build
+docker build -t linux_container:v1 .
 
 log_success "Базовый образ собран успешно"
 
@@ -117,7 +117,7 @@ for i in $(seq 1 $NUM_CONTAINERS); do
         --network linux-net \
         --restart unless-stopped \
         -it \
-        linux-full:latest
+        linux_container:v1
 
     if [ $? -eq 0 ]; then
         log_success "Контейнер $CONTAINER_NAME запущен успешно"
