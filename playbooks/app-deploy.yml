@@ -1,0 +1,33 @@
+---
+
+- name: Деплой статического сайта
+  hosts: webservers
+  become: true
+  vars:
+    app_user: appuser
+    app_directory: /var/www/myapp
+    domain_name: myapp.local
+    app_version: "1.0"
+
+  tasks:
+    - name: Создание директории
+      file:
+        path: "{{ app_directory }}"
+        state: directory
+        mode: '0755'
+
+    - name: Копирование сайта
+      template:
+        src: index.html.j2
+        dest: "{{ app_directory }}/index.html"
+        owner: "{{ app_user }}"
+        group: "{{ app_user }}"
+        mode: '0644'
+      notify: reload nginx
+
+  handlers:
+    - name: reload nginx
+      systemd:
+        name: nginx
+        state: reloaded
+

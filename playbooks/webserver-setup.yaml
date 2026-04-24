@@ -1,0 +1,105 @@
+---
+
+- name: Настройка веб-сервера
+  hosts: webservers
+  gather_facts: no
+  become: true
+  become_method: sudo
+  become_user: root
+
+  vars:
+    app_user: appuser
+    app_directory: /var/www/myapp
+    domain_name: myapp.local
+
+  tasks:
+    - name: Установка nginx
+      apt:
+        name:
+          - nginx
+          - ufw
+          - python3-pip
+        state: present
+        update_cache: yes
+
+    - name: Добавление пользователя
+      user:
+        name: "{{ app_user }}"
+        shell: /bin/bash
+        createhome: yes
+
+    - name: Добавление директории
+      file:
+        path: "{{ app_directory }}"
+        state: directory
+        owner: "{{ app_user }}"
+        group: "{{ app_user }}"
+        mode: '0755'
+
+    - name: Разрешение SSH (22)
+      ufw:
+        rule: allow
+        port: '22'
+        proto: tcp
+
+    - name: Разрешение HTTP (порт 80)
+      ufw:
+        rule: allow
+        port: '80'
+        proto: tcp
+
+    - name: Включение UFW
+      ufw:
+        state: enabled
+        policy: deny
+
+    - name: Копирование конфига сайта
+      template:
+        src: myapp.conf.j2
+        dest: /etc/nginx/sites-available/{{ domain_name }}
+        owner: "{{ app_user }}"
+        group: "{{ app_user }}"
+        mode: '0644'
+      notify: reload nginx
+    - name: Копирование дефолтного сайта (или нашего)
+      copy:
+        src: "~/index.html"
+        dest: "{{ app_directory }}/index.html"
+        owner: "{{ app_user }}"
+        group: "{{ app_user }}"
+        mode: '0644'
+
+    - name: Удаление дефолтного конфига nginx
+      file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+      notify: reload nginx
+
+    - name: Включение сайта
+      file:
+        src: /etc/nginx/sites-available/{{ domain_name }}
+        dest: /etc/nginx/sites-enabled/{{ domain_name }}
+        state: link
+      notify: reload nginx
+
+    - name: Старт и добавление в автозагрузку
+      systemd:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Проверка доступности
+      uri:
+        url: "http://localhost"
+        status_code: 200
+      register: result
+      until: result.status == 200
+      retries: 3
+      delay: 2
+
+
+  handlers:
+    - name: reload nginx
+      systemd:
+        name: nginx
+        state: reloaded

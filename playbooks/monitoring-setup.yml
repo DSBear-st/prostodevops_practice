@@ -1,0 +1,88 @@
+---
+
+- name: Деплой мониторинга
+  hosts: webservers
+  become: true
+
+  vars:
+    node_exporter_version: "1.7.0"
+    prometheus_server_ip: "81.211.85.51"
+    node_exporter_user: node_exporter
+    node_exporter_dir: /opt/node_exporter
+
+  tasks:
+    - name: Создание пользователя
+      user:
+        name: "{{ node_exporter_user }}"
+        shell: /usr/sbin/nologin
+        createhome: no
+
+    - name: Скачивание Node Exporter
+      get_url:
+        url: "https://github.com/prometheus/node_exporter/releases/download/v{{ node_exporter_version }}/node_exporter-{{ node_exporter_version }}.linux-amd64.tar.gz"
+        dest: "/tmp/node_exporter.tar.gz"
+
+    - name: создание директории
+      file:
+        path: "{{ node_exporter_dir }}"
+        state: directory
+        owner: "{{ node_exporter_user }}"
+        group: "{{ node_exporter_user }}"
+        mode: '0755'
+
+    - name: Распаковка архива
+      unarchive:
+        src: "/tmp/node_exporter.tar.gz"
+        dest: "/tmp/"
+        remote_src: yes
+
+    - name: копирование бинаря
+      copy:
+        src: "/tmp/node_exporter-{{ node_exporter_version }}.linux-amd64/node_exporter"
+        dest: "{{ node_exporter_dir }}/node_exporter"
+        mode: '0755'
+        owner: "{{ node_exporter_user }}"
+        group: "{{ node_exporter_user }}"
+        remote_src: yes
+
+    - name: создание юнита
+      copy:
+        dest: /etc/systemd/system/node_exporter.service
+        content: |
+          [Unit]
+          Description=Node Exporter
+          After=network.target
+
+          [Service]
+          User={{ node_exporter_user }}
+          ExecStart={{ node_exporter_dir }}/node_exporter
+
+          [Install]
+          WantedBy=multi-user.target
+      notify: reload systemd
+
+    - name: открытие порта для прометея
+      ufw:
+        rule: allow
+        port: '9100'
+        proto: tcp
+        from_ip: "{{ prometheus_server_ip }}"
+
+    - name: Запуск прометея
+      systemd:
+        name: node_exporter
+        state: started
+        enabled: yes
+
+    - name: Проверка метрик
+      uri:
+        url: "http://localhost:9100/metrics"
+        status_code: 200
+      register: result
+      retries: 3
+      delay: 2
+      until: result.status == 200
+
+  handlers:
+    - name: reload systemd
+      command: systemctl daemon-reload

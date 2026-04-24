@@ -1,0 +1,764 @@
+2026-04-23 15:26:30,960 p=48209 u=dsbear n=ansible | [WARNING]: Unable to parse /home/dsbear/tasks/ansible-practice/inventory.ini as an inventory
+source
+
+2026-04-23 15:26:30,960 p=48209 u=dsbear n=ansible | [WARNING]: No inventory was parsed, only implicit localhost is available
+
+2026-04-23 15:26:30,974 p=48209 u=dsbear n=ansible | [WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit
+localhost does not match 'all'
+
+2026-04-23 15:26:48,612 p=48217 u=dsbear n=ansible | [WARNING]: Unable to parse /home/dsbear/tasks/ansible-practice/inventory/inventory.ini as an
+inventory source
+
+2026-04-23 15:26:48,612 p=48217 u=dsbear n=ansible | [WARNING]: No inventory was parsed, only implicit localhost is available
+
+2026-04-23 15:26:48,617 p=48217 u=dsbear n=ansible | [WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit
+localhost does not match 'all'
+
+2026-04-23 15:27:15,760 p=48241 u=dsbear n=ansible | [WARNING]: Unable to parse /home/dsbear/tasks/ansible-practice/inventory/inventory.ini as an
+inventory source
+
+2026-04-23 15:27:15,760 p=48241 u=dsbear n=ansible | [WARNING]: No inventory was parsed, only implicit localhost is available
+
+2026-04-23 15:27:15,765 p=48241 u=dsbear n=ansible | [WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit
+localhost does not match 'all'
+
+2026-04-23 15:27:33,078 p=48257 u=dsbear n=ansible | monitor | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+2026-04-23 15:27:35,099 p=48257 u=dsbear n=ansible | app | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+2026-04-23 15:27:37,366 p=48257 u=dsbear n=ansible | web | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+2026-04-23 16:35:03,664 p=52920 u=dsbear n=ansible | ERROR! We were unable to read either as JSON nor YAML, these are the errors we got from each:
+JSON: Expecting value: line 1 column 1 (char 0)
+
+Syntax Error while loading YAML.
+  mapping values are not allowed in this context
+
+The error appears to be in '/home/dsbear/tasks/ansible-practice/playbooks/webserver-setup.yaml': line 50, column 13, but may
+be elsewhere in the file depending on the exact syntax problem.
+
+The offending line appears to be:
+
+    - name: Удаление дефолтного конфига nginx
+        file:
+            ^ here
+
+2026-04-23 16:35:54,395 p=52948 u=dsbear n=ansible | playbook: ./playbooks/webserver-setup.yaml
+2026-04-23 16:38:49,653 p=53078 u=dsbear n=ansible | playbook: ./playbooks/webserver-setup.yaml
+2026-04-23 16:39:30,024 p=53162 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 16:39:30,030 p=53162 u=dsbear n=ansible | TASK [Gathering Facts] **********************************************************************
+2026-04-23 16:39:35,990 p=53162 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 16:39:35,991 p=53162 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 16:39:35,991 p=53162 u=dsbear n=ansible | web                        : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 17:41:19,964 p=58233 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 17:41:19,970 p=58233 u=dsbear n=ansible | TASK [Gathering Facts] **********************************************************************
+2026-04-23 17:41:25,651 p=58233 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 17:41:25,652 p=58233 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 17:41:25,652 p=58233 u=dsbear n=ansible | web                        : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 17:49:49,238 p=58657 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 17:49:49,245 p=58657 u=dsbear n=ansible | TASK [Gathering Facts] **********************************************************************
+2026-04-23 17:49:54,994 p=58657 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 17:49:54,996 p=58657 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 17:49:54,996 p=58657 u=dsbear n=ansible | web                        : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 17:54:07,789 p=58870 u=dsbear n=ansible | ERROR! We were unable to read either as JSON nor YAML, these are the errors we got from each:
+JSON: Expecting value: line 1 column 1 (char 0)
+
+Syntax Error while loading YAML.
+  did not find expected key
+
+The error appears to be in '/home/dsbear/tasks/ansible-practice/playbooks/webserver-setup.yaml': line 17, column 5, but may
+be elsewhere in the file depending on the exact syntax problem.
+
+The offending line appears to be:
+
+
+    - name: Установка nginx
+    ^ here
+
+2026-04-23 17:54:23,262 p=58877 u=dsbear n=ansible | ERROR! conflicting action statements: debug, msg
+
+The error appears to be in '/home/dsbear/tasks/ansible-practice/playbooks/webserver-setup.yaml': line 13, column 7, but may
+be elsewhere in the file depending on the exact syntax problem.
+
+The offending line appears to be:
+
+  tasks:
+    - name: check
+      ^ here
+
+2026-04-23 17:54:58,428 p=58901 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 17:54:58,434 p=58901 u=dsbear n=ansible | TASK [Gathering Facts] **********************************************************************
+2026-04-23 17:55:04,110 p=58901 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 17:55:04,111 p=58901 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 17:55:04,112 p=58901 u=dsbear n=ansible | web                        : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 17:55:07,474 p=59497 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 17:55:07,480 p=59497 u=dsbear n=ansible | TASK [Gathering Facts] **********************************************************************
+2026-04-23 17:55:08,255 p=59497 u=dsbear n=ansible |  [ERROR]: User interrupted execution
+
+2026-04-23 17:58:02,722 p=59818 u=dsbear n=ansible | ansible_become_password: '1111'
+ansible_host: 186.246.50.69
+
+2026-04-23 18:00:17,212 p=59984 u=dsbear n=ansible | ansible_become_password: '1111'
+ansible_host: 186.246.50.69
+
+2026-04-23 18:01:08,366 p=60078 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 18:01:08,373 p=60078 u=dsbear n=ansible | TASK [Сбор фактов] **************************************************************************
+2026-04-23 18:01:14,387 p=60078 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 18:01:14,389 p=60078 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 18:01:14,389 p=60078 u=dsbear n=ansible | web                        : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 18:03:46,149 p=60216 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 18:03:46,157 p=60216 u=dsbear n=ansible | TASK [Сбор фактов] **************************************************************************
+2026-04-23 18:03:52,309 p=60216 u=dsbear n=ansible | fatal: [web]: FAILED! => changed=false 
+  ansible_facts:
+    discovered_interpreter_python: /usr/bin/python3
+  msg: 'Unsupported parameters for (setup) module: become. Supported parameters include: fact_path, filter, gather_subset, gather_timeout.'
+2026-04-23 18:03:52,310 p=60216 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 18:03:52,311 p=60216 u=dsbear n=ansible | web                        : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 18:04:50,025 p=60282 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 18:04:50,032 p=60282 u=dsbear n=ansible | TASK [Сбор фактов] **************************************************************************
+2026-04-23 18:04:53,824 p=60282 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 18:04:53,825 p=60282 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 18:04:53,826 p=60282 u=dsbear n=ansible | web                        : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 18:06:12,542 p=60345 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 18:06:12,550 p=60345 u=dsbear n=ansible | TASK [Сбор фактов] **************************************************************************
+2026-04-23 18:06:20,541 p=60345 u=dsbear n=ansible | ok: [web]
+2026-04-23 18:06:20,546 p=60345 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 18:06:32,808 p=60345 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:06:32,817 p=60345 u=dsbear n=ansible | TASK [Добавление пользователя] **************************************************************
+2026-04-23 18:06:37,477 p=60345 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:06:37,488 p=60345 u=dsbear n=ansible | TASK [Добавление директории] ****************************************************************
+2026-04-23 18:06:40,866 p=60345 u=dsbear n=ansible | [WARNING]: failed to look up user appuser. Create user up to this point in real play
+
+2026-04-23 18:06:40,866 p=60345 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:06:40,876 p=60345 u=dsbear n=ansible | TASK [Разрешение SSH (22)] ******************************************************************
+2026-04-23 18:06:44,618 p=60345 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:06:44,627 p=60345 u=dsbear n=ansible | TASK [Разрешение HTTP (порт 80)] ************************************************************
+2026-04-23 18:06:47,842 p=60345 u=dsbear n=ansible | fatal: [web]: FAILED! => changed=false 
+  commands:
+  - /usr/sbin/ufw status verbose
+  msg: |-
+    ERROR: You need to be root to run this script
+2026-04-23 18:06:47,843 p=60345 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 18:06:47,844 p=60345 u=dsbear n=ansible | web                        : ok=5    changed=4    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 18:07:40,526 p=60461 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 18:07:40,544 p=60461 u=dsbear n=ansible | TASK [Сбор фактов] **************************************************************************
+2026-04-23 18:07:45,542 p=60461 u=dsbear n=ansible | ok: [web]
+2026-04-23 18:07:45,547 p=60461 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 18:07:58,023 p=60461 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:07:58,032 p=60461 u=dsbear n=ansible | TASK [Добавление пользователя] **************************************************************
+2026-04-23 18:08:02,328 p=60461 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:08:02,336 p=60461 u=dsbear n=ansible | TASK [Добавление директории] ****************************************************************
+2026-04-23 18:08:05,687 p=60461 u=dsbear n=ansible | [WARNING]: failed to look up user appuser. Create user up to this point in real play
+
+2026-04-23 18:08:05,687 p=60461 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:08:05,696 p=60461 u=dsbear n=ansible | TASK [Разрешение SSH (22)] ******************************************************************
+2026-04-23 18:08:09,340 p=60461 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:08:09,348 p=60461 u=dsbear n=ansible | TASK [Разрешение HTTP (порт 80)] ************************************************************
+2026-04-23 18:08:12,794 p=60461 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:08:12,802 p=60461 u=dsbear n=ansible | TASK [Включение UFW] ************************************************************************
+2026-04-23 18:08:16,129 p=60461 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:08:16,151 p=60461 u=dsbear n=ansible | TASK [Копирование конфига сайта] ************************************************************
+2026-04-23 18:08:16,991 p=60461 u=dsbear n=ansible | An exception occurred during task execution. To see the full traceback, use -vvv. The error was: If you are using a module and expect the file to exist on the remote, see the remote_src option
+2026-04-23 18:08:16,992 p=60461 u=dsbear n=ansible | fatal: [web]: FAILED! => changed=false 
+  msg: |-
+    Could not find or access 'myapp.conf.j2'
+    Searched in:
+            /home/dsbear/tasks/ansible-practice/playbooks/templates/myapp.conf.j2
+            /home/dsbear/tasks/ansible-practice/playbooks/myapp.conf.j2
+            /home/dsbear/tasks/ansible-practice/playbooks/templates/myapp.conf.j2
+            /home/dsbear/tasks/ansible-practice/playbooks/myapp.conf.j2 on the Ansible Controller.
+    If you are using a module and expect the file to exist on the remote, see the remote_src option
+2026-04-23 18:08:16,993 p=60461 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 18:08:16,993 p=60461 u=dsbear n=ansible | web                        : ok=7    changed=6    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 18:11:35,087 p=60742 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 18:11:35,106 p=60742 u=dsbear n=ansible | TASK [Сбор фактов] **************************************************************************
+2026-04-23 18:11:44,504 p=60742 u=dsbear n=ansible | ok: [web]
+2026-04-23 18:11:44,509 p=60742 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 18:11:55,078 p=60742 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:11:55,087 p=60742 u=dsbear n=ansible | TASK [Добавление пользователя] **************************************************************
+2026-04-23 18:11:59,476 p=60742 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:11:59,484 p=60742 u=dsbear n=ansible | TASK [Добавление директории] ****************************************************************
+2026-04-23 18:12:02,776 p=60742 u=dsbear n=ansible | [WARNING]: failed to look up user appuser. Create user up to this point in real play
+
+2026-04-23 18:12:02,777 p=60742 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:12:02,786 p=60742 u=dsbear n=ansible | TASK [Разрешение SSH (22)] ******************************************************************
+2026-04-23 18:12:06,323 p=60742 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:12:06,332 p=60742 u=dsbear n=ansible | TASK [Разрешение HTTP (порт 80)] ************************************************************
+2026-04-23 18:12:09,706 p=60742 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:12:09,715 p=60742 u=dsbear n=ansible | TASK [Включение UFW] ************************************************************************
+2026-04-23 18:12:12,967 p=60742 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:12:12,978 p=60742 u=dsbear n=ansible | TASK [Копирование конфига сайта] ************************************************************
+2026-04-23 18:12:16,202 p=60742 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:12:16,211 p=60742 u=dsbear n=ansible | TASK [Удаление дефолтного конфига nginx] ****************************************************
+2026-04-23 18:12:19,331 p=60742 u=dsbear n=ansible | ok: [web]
+2026-04-23 18:12:19,339 p=60742 u=dsbear n=ansible | TASK [Старт и добавление в автозагрузку] ****************************************************
+2026-04-23 18:12:23,196 p=60742 u=dsbear n=ansible | fatal: [web]: FAILED! => changed=false 
+  msg: 'Could not find the requested service nginx: host'
+2026-04-23 18:12:23,198 p=60742 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 18:12:23,198 p=60742 u=dsbear n=ansible | web                        : ok=9    changed=7    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 18:15:06,858 p=60996 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 18:15:06,885 p=60996 u=dsbear n=ansible | TASK [Сбор фактов] **************************************************************************
+2026-04-23 18:15:13,908 p=60996 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 18:15:13,909 p=60996 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 18:15:13,909 p=60996 u=dsbear n=ansible | web                        : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 18:18:15,276 p=61146 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 18:18:15,294 p=61146 u=dsbear n=ansible | TASK [Сбор фактов] **************************************************************************
+2026-04-23 18:18:20,231 p=61146 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 18:18:20,232 p=61146 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 18:18:20,232 p=61146 u=dsbear n=ansible | web                        : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 18:22:09,591 p=61332 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 18:22:09,613 p=61332 u=dsbear n=ansible | TASK [Сбор фактов] **************************************************************************
+2026-04-23 18:22:14,848 p=61332 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 18:22:14,849 p=61332 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 18:22:14,849 p=61332 u=dsbear n=ansible | web                        : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 18:22:41,280 p=61378 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 18:22:41,299 p=61378 u=dsbear n=ansible | TASK [Сбор фактов] **************************************************************************
+2026-04-23 18:22:47,423 p=61378 u=dsbear n=ansible | ok: [web]
+2026-04-23 18:22:47,427 p=61378 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 18:28:04,140 p=61378 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:28:04,149 p=61378 u=dsbear n=ansible | TASK [Добавление пользователя] **************************************************************
+2026-04-23 18:28:11,735 p=61378 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:28:11,746 p=61378 u=dsbear n=ansible | TASK [Добавление директории] ****************************************************************
+2026-04-23 18:28:15,187 p=61378 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:28:15,195 p=61378 u=dsbear n=ansible | TASK [Разрешение SSH (22)] ******************************************************************
+2026-04-23 18:28:19,218 p=61378 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:28:19,224 p=61378 u=dsbear n=ansible | TASK [Разрешение HTTP (порт 80)] ************************************************************
+2026-04-23 18:28:22,926 p=61378 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:28:22,937 p=61378 u=dsbear n=ansible | TASK [Включение UFW] ************************************************************************
+2026-04-23 18:28:27,746 p=61378 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:28:27,754 p=61378 u=dsbear n=ansible | TASK [Копирование конфига сайта] ************************************************************
+2026-04-23 18:28:35,371 p=61378 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:28:35,378 p=61378 u=dsbear n=ansible | TASK [Удаление дефолтного конфига nginx] ****************************************************
+2026-04-23 18:28:38,725 p=61378 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:28:38,733 p=61378 u=dsbear n=ansible | TASK [Старт и добавление в автозагрузку] ****************************************************
+2026-04-23 18:28:43,266 p=61378 u=dsbear n=ansible | ok: [web]
+2026-04-23 18:28:43,284 p=61378 u=dsbear n=ansible | TASK [Проверка доступности] *****************************************************************
+2026-04-23 18:28:47,654 p=61378 u=dsbear n=ansible | ok: [web]
+2026-04-23 18:28:47,666 p=61378 u=dsbear n=ansible | RUNNING HANDLER [reload nginx] **************************************************************
+2026-04-23 18:28:51,651 p=61378 u=dsbear n=ansible | changed: [web]
+2026-04-23 18:28:51,662 p=61378 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 18:28:51,662 p=61378 u=dsbear n=ansible | web                        : ok=12   changed=9    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-04-23 18:32:17,719 p=62864 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 18:32:17,737 p=62864 u=dsbear n=ansible | TASK [Сбор фактов] **************************************************************************
+2026-04-23 18:32:24,527 p=62864 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 18:32:24,528 p=62864 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 18:32:24,529 p=62864 u=dsbear n=ansible | web                        : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 18:35:18,322 p=63050 u=dsbear n=ansible | playbook: playbooks/webserver-setup.yaml
+2026-04-23 18:35:29,920 p=63088 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 18:35:29,938 p=63088 u=dsbear n=ansible | TASK [Сбор фактов] **************************************************************************
+2026-04-23 18:35:35,044 p=63088 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 18:35:35,046 p=63088 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 18:35:35,046 p=63088 u=dsbear n=ansible | web                        : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 18:36:38,635 p=63181 u=dsbear n=ansible | ERROR! The vault-ids default,default are available to encrypt. Specify the vault-id to encrypt with --encrypt-vault-id
+2026-04-23 18:37:37,544 p=63251 u=dsbear n=ansible | ERROR! The vault-ids default,default are available to encrypt. Specify the vault-id to encrypt with --encrypt-vault-id
+2026-04-23 18:37:43,837 p=63265 u=dsbear n=ansible | ERROR! The vault-ids default,default are available to encrypt. Specify the vault-id to encrypt with --encrypt-vault-id
+2026-04-23 18:38:44,929 p=63512 u=dsbear n=ansible | ERROR! The vault-ids default,default are available to encrypt. Specify the vault-id to encrypt with --encrypt-vault-id
+2026-04-23 18:46:58,002 p=64228 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 18:46:58,021 p=64228 u=dsbear n=ansible | TASK [Сбор фактов] **************************************************************************
+2026-04-23 18:47:03,148 p=64228 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 18:47:03,150 p=64228 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 18:47:03,150 p=64228 u=dsbear n=ansible | web                        : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 19:44:47,191 p=68885 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 19:44:47,198 p=68885 u=dsbear n=ansible | TASK [Сбор фактов] **************************************************************************
+2026-04-23 19:44:52,938 p=68885 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 19:44:52,940 p=68885 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 19:44:52,940 p=68885 u=dsbear n=ansible | web                        : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 19:45:45,275 p=68965 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 19:45:45,292 p=68965 u=dsbear n=ansible | TASK [Отладка пароля sudo] ******************************************************************
+2026-04-23 19:45:45,327 p=68965 u=dsbear n=ansible | ok: [web] => 
+  msg: 'sudo password: НЕ ЗАДАН'
+2026-04-23 19:45:45,329 p=68965 u=dsbear n=ansible | TASK [Сбор фактов] **************************************************************************
+2026-04-23 19:45:49,067 p=68965 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 19:45:49,068 p=68965 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 19:45:49,069 p=68965 u=dsbear n=ansible | web                        : ok=1    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 19:56:57,444 p=70246 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 19:56:57,452 p=70246 u=dsbear n=ansible | TASK [Отладка пароля sudo] ******************************************************************
+2026-04-23 19:56:57,479 p=70246 u=dsbear n=ansible | ok: [web] => 
+  msg: 'sudo password: НЕ ЗАДАН'
+2026-04-23 19:56:57,481 p=70246 u=dsbear n=ansible | TASK [Сбор фактов] **************************************************************************
+2026-04-23 19:57:03,114 p=70246 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 19:57:03,115 p=70246 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 19:57:03,116 p=70246 u=dsbear n=ansible | web                        : ok=1    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 19:57:39,736 p=70288 u=dsbear n=ansible | [WARNING]: Unable to parse /home/dsbear/tasks/ansible-practice/inventory as an inventory
+source
+
+2026-04-23 19:57:39,736 p=70288 u=dsbear n=ansible | [WARNING]: No inventory was parsed, only implicit localhost is available
+
+2026-04-23 19:57:39,827 p=70288 u=dsbear n=ansible | [WARNING]: Could not match supplied host pattern, ignoring: web
+
+2026-04-23 19:57:39,829 p=70288 u=dsbear n=ansible | ERROR! You must pass a single valid host to --host parameter
+2026-04-23 19:57:46,496 p=70315 u=dsbear n=ansible | [WARNING]: Unable to parse /home/dsbear/tasks/ansible-practice/inventory as an inventory
+source
+
+2026-04-23 19:57:46,497 p=70315 u=dsbear n=ansible | [WARNING]: No inventory was parsed, only implicit localhost is available
+
+2026-04-23 19:57:46,587 p=70315 u=dsbear n=ansible | [WARNING]: Could not match supplied host pattern, ignoring: web
+
+2026-04-23 19:57:46,589 p=70315 u=dsbear n=ansible | ERROR! You must pass a single valid host to --host parameter
+2026-04-23 19:58:48,026 p=70556 u=dsbear n=ansible | {
+    "ansible_become_password": "1111",
+    "ansible_host": "186.246.50.69",
+    "ansible_user": "dsbear"
+}
+2026-04-23 20:00:52,835 p=70639 u=dsbear n=ansible | {
+    "ansible_become_password": "1111",
+    "ansible_host": "186.246.50.69",
+    "ansible_user": "dsbear"
+}
+2026-04-23 20:02:57,721 p=70729 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 20:02:57,728 p=70729 u=dsbear n=ansible | TASK [Отладка пароля sudo] ******************************************************************
+2026-04-23 20:02:57,757 p=70729 u=dsbear n=ansible | ok: [web] => 
+  msg: 'sudo password: НЕ ЗАДАН'
+2026-04-23 20:02:57,758 p=70729 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 20:03:03,271 p=70729 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 20:03:03,272 p=70729 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 20:03:03,272 p=70729 u=dsbear n=ansible | web                        : ok=1    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 20:07:18,710 p=70981 u=dsbear n=ansible | ERROR! We were unable to read either as JSON nor YAML, these are the errors we got from each:
+JSON: Expecting value: line 1 column 1 (char 0)
+
+Syntax Error while loading YAML.
+  did not find expected key
+
+The error appears to be in '/home/dsbear/tasks/ansible-practice/playbooks/webserver-setup.yaml': line 28, column 16, but may
+be elsewhere in the file depending on the exact syntax problem.
+
+The offending line appears to be:
+
+      user:
+        name: "{{ app_user }}"
+               ^ here
+We could be wrong, but this one looks like it might be an issue with
+missing quotes. Always quote template expression brackets when they
+start a value. For instance:
+
+    with_items:
+      - {{ foo }}
+
+Should be written as:
+
+    with_items:
+      - "{{ foo }}"
+
+2026-04-23 20:10:05,534 p=71137 u=dsbear n=ansible | playbook: ./playbooks/webserver-setup.yaml
+2026-04-23 20:11:12,770 p=71201 u=dsbear n=ansible | web | CHANGED | rc=0 >>
+root
+
+2026-04-23 20:11:50,196 p=71286 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 20:11:50,204 p=71286 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 20:11:50,214 p=71286 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: 'The field ''become_pass'' has an invalid value, which includes an undefined variable. The error was: ''ansible.vars.hostvars.HostVarsVars object'' has no attribute ''ansible_become_password''. ''ansible.vars.hostvars.HostVarsVars object'' has no attribute ''ansible_become_password''. ''ansible.vars.hostvars.HostVarsVars object'' has no attribute ''ansible_become_password''. ''ansible.vars.hostvars.HostVarsVars object'' has no attribute ''ansible_become_password'''
+2026-04-23 20:11:50,215 p=71286 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 20:11:50,215 p=71286 u=dsbear n=ansible | web                        : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 20:12:47,727 p=71334 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 20:12:47,735 p=71334 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 20:12:52,447 p=71334 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: Missing sudo password
+2026-04-23 20:12:52,449 p=71334 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 20:12:52,449 p=71334 u=dsbear n=ansible | web                        : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 20:15:26,405 p=72322 u=dsbear n=ansible | {
+    "ansible_become_password": "1111",
+    "ansible_host": "186.246.50.69",
+    "ansible_user": "dsbear",
+    "discovered_interpreter_python": {
+        "__ansible_unsafe": "/usr/bin/python3"
+    }
+}
+2026-04-23 20:15:52,619 p=72387 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 20:15:52,637 p=72387 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 20:15:58,978 p=72387 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:15:58,981 p=72387 u=dsbear n=ansible | TASK [Добавление пользователя] **************************************************************
+2026-04-23 20:16:02,434 p=72387 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:16:02,438 p=72387 u=dsbear n=ansible | TASK [Добавление директории] ****************************************************************
+2026-04-23 20:16:05,597 p=72387 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:16:05,600 p=72387 u=dsbear n=ansible | TASK [Разрешение SSH (22)] ******************************************************************
+2026-04-23 20:16:09,274 p=72387 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:16:09,278 p=72387 u=dsbear n=ansible | TASK [Разрешение HTTP (порт 80)] ************************************************************
+2026-04-23 20:16:12,792 p=72387 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:16:12,796 p=72387 u=dsbear n=ansible | TASK [Включение UFW] ************************************************************************
+2026-04-23 20:16:16,077 p=72387 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:16:16,081 p=72387 u=dsbear n=ansible | TASK [Копирование конфига сайта] ************************************************************
+2026-04-23 20:16:22,486 p=72387 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:16:22,491 p=72387 u=dsbear n=ansible | TASK [Удаление дефолтного конфига nginx] ****************************************************
+2026-04-23 20:16:25,887 p=72387 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:16:25,892 p=72387 u=dsbear n=ansible | TASK [Старт и добавление в автозагрузку] ****************************************************
+2026-04-23 20:16:30,584 p=72387 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:16:30,587 p=72387 u=dsbear n=ansible | TASK [Проверка доступности] *****************************************************************
+2026-04-23 20:16:34,254 p=72387 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: 'The conditional check ''result.status == 200'' failed. The error was: error while evaluating conditional (result.status == 200): ''dict object'' has no attribute ''status''. ''dict object'' has no attribute ''status'''
+2026-04-23 20:16:34,255 p=72387 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 20:16:34,255 p=72387 u=dsbear n=ansible | web                        : ok=9    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 20:17:25,800 p=72587 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 20:17:25,818 p=72587 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 20:17:38,438 p=72587 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:17:38,442 p=72587 u=dsbear n=ansible | TASK [Добавление пользователя] **************************************************************
+2026-04-23 20:17:42,720 p=72587 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:17:42,723 p=72587 u=dsbear n=ansible | TASK [Добавление директории] ****************************************************************
+2026-04-23 20:17:46,129 p=72587 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:17:46,132 p=72587 u=dsbear n=ansible | TASK [Разрешение SSH (22)] ******************************************************************
+2026-04-23 20:17:49,952 p=72587 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:17:49,955 p=72587 u=dsbear n=ansible | TASK [Разрешение HTTP (порт 80)] ************************************************************
+2026-04-23 20:17:53,625 p=72587 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:17:53,628 p=72587 u=dsbear n=ansible | TASK [Включение UFW] ************************************************************************
+2026-04-23 20:17:58,314 p=72587 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:17:58,317 p=72587 u=dsbear n=ansible | TASK [Копирование конфига сайта] ************************************************************
+2026-04-23 20:18:04,100 p=72587 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:18:04,104 p=72587 u=dsbear n=ansible | TASK [Удаление дефолтного конфига nginx] ****************************************************
+2026-04-23 20:18:07,330 p=72587 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:18:07,334 p=72587 u=dsbear n=ansible | TASK [Старт и добавление в автозагрузку] ****************************************************
+2026-04-23 20:18:11,279 p=72587 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:18:11,283 p=72587 u=dsbear n=ansible | TASK [Проверка доступности] *****************************************************************
+2026-04-23 20:18:31,677 p=72587 u=dsbear n=ansible | fatal: [web]: FAILED! => changed=false 
+  attempts: 3
+  elapsed: 0
+  msg: 'Status code was -1 and not [200]: Request failed: <urlopen error [Errno 111] Connection refused>'
+  redirected: false
+  status: -1
+  url: http://localhost
+2026-04-23 20:18:31,679 p=72587 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 20:18:31,679 p=72587 u=dsbear n=ansible | web                        : ok=9    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 20:21:24,724 p=72899 u=dsbear n=ansible | playbook: playbooks/webserver-setup.yaml
+2026-04-23 20:21:35,731 p=72943 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 20:21:35,749 p=72943 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 20:21:50,161 p=72943 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:21:50,163 p=72943 u=dsbear n=ansible | TASK [Добавление пользователя] **************************************************************
+2026-04-23 20:21:53,981 p=72943 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:21:53,985 p=72943 u=dsbear n=ansible | TASK [Добавление директории] ****************************************************************
+2026-04-23 20:21:57,218 p=72943 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:21:57,220 p=72943 u=dsbear n=ansible | TASK [Разрешение SSH (22)] ******************************************************************
+2026-04-23 20:22:00,995 p=72943 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:22:00,998 p=72943 u=dsbear n=ansible | TASK [Разрешение HTTP (порт 80)] ************************************************************
+2026-04-23 20:22:04,562 p=72943 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:22:04,565 p=72943 u=dsbear n=ansible | TASK [Включение UFW] ************************************************************************
+2026-04-23 20:22:09,118 p=72943 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:22:09,122 p=72943 u=dsbear n=ansible | TASK [Копирование конфига сайта] ************************************************************
+2026-04-23 20:22:15,012 p=72943 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:22:15,015 p=72943 u=dsbear n=ansible | TASK [Удаление дефолтного конфига nginx] ****************************************************
+2026-04-23 20:22:18,114 p=72943 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:22:18,118 p=72943 u=dsbear n=ansible | TASK [Включение сайта] **********************************************************************
+2026-04-23 20:22:21,191 p=72943 u=dsbear n=ansible | changed: [web]
+2026-04-23 20:22:21,194 p=72943 u=dsbear n=ansible | TASK [Старт и добавление в автозагрузку] ****************************************************
+2026-04-23 20:22:25,012 p=72943 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:22:25,016 p=72943 u=dsbear n=ansible | TASK [Проверка доступности] *****************************************************************
+2026-04-23 20:22:45,274 p=72943 u=dsbear n=ansible | fatal: [web]: FAILED! => changed=false 
+  attempts: 3
+  elapsed: 0
+  msg: 'Status code was -1 and not [200]: Request failed: <urlopen error [Errno 111] Connection refused>'
+  redirected: false
+  status: -1
+  url: http://localhost
+2026-04-23 20:22:45,276 p=72943 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 20:22:45,277 p=72943 u=dsbear n=ansible | web                        : ok=10   changed=1    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 20:24:46,789 p=73266 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 20:24:46,807 p=73266 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 20:24:58,563 p=73266 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:24:58,566 p=73266 u=dsbear n=ansible | TASK [Добавление пользователя] **************************************************************
+2026-04-23 20:25:02,328 p=73266 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:25:02,330 p=73266 u=dsbear n=ansible | TASK [Добавление директории] ****************************************************************
+2026-04-23 20:25:05,561 p=73266 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:25:05,564 p=73266 u=dsbear n=ansible | TASK [Разрешение SSH (22)] ******************************************************************
+2026-04-23 20:25:09,202 p=73266 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:25:09,204 p=73266 u=dsbear n=ansible | TASK [Разрешение HTTP (порт 80)] ************************************************************
+2026-04-23 20:25:12,782 p=73266 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:25:12,785 p=73266 u=dsbear n=ansible | TASK [Включение UFW] ************************************************************************
+2026-04-23 20:25:17,318 p=73266 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:25:17,322 p=73266 u=dsbear n=ansible | TASK [Копирование конфига сайта] ************************************************************
+2026-04-23 20:25:22,892 p=73266 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:25:22,894 p=73266 u=dsbear n=ansible | TASK [Удаление дефолтного конфига nginx] ****************************************************
+2026-04-23 20:25:25,930 p=73266 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:25:25,933 p=73266 u=dsbear n=ansible | TASK [Включение сайта] **********************************************************************
+2026-04-23 20:25:28,990 p=73266 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:25:28,993 p=73266 u=dsbear n=ansible | TASK [Старт и добавление в автозагрузку] ****************************************************
+2026-04-23 20:25:32,595 p=73266 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:25:32,598 p=73266 u=dsbear n=ansible | TASK [restart] ******************************************************************************
+2026-04-23 20:25:36,301 p=73266 u=dsbear n=ansible | changed: [web]
+2026-04-23 20:25:36,304 p=73266 u=dsbear n=ansible | TASK [Проверка доступности] *****************************************************************
+2026-04-23 20:25:56,336 p=73266 u=dsbear n=ansible | fatal: [web]: FAILED! => changed=false 
+  attempts: 3
+  connection: close
+  content_length: '162'
+  content_type: text/html
+  date: Thu, 23 Apr 2026 17:25:55 GMT
+  elapsed: 0
+  msg: 'Status code was 403 and not [200]: HTTP Error 403: Forbidden'
+  redirected: false
+  server: nginx/1.24.0 (Ubuntu)
+  status: 403
+  url: http://localhost
+2026-04-23 20:25:56,338 p=73266 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 20:25:56,338 p=73266 u=dsbear n=ansible | web                        : ok=11   changed=1    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 20:35:29,477 p=74727 u=dsbear n=ansible | playbook: playbooks/webserver-setup.yaml
+2026-04-23 20:35:40,013 p=74753 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 20:35:40,031 p=74753 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 20:35:51,840 p=74753 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:35:51,843 p=74753 u=dsbear n=ansible | TASK [Добавление пользователя] **************************************************************
+2026-04-23 20:35:55,588 p=74753 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:35:55,591 p=74753 u=dsbear n=ansible | TASK [Добавление директории] ****************************************************************
+2026-04-23 20:35:58,845 p=74753 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:35:58,849 p=74753 u=dsbear n=ansible | TASK [Разрешение SSH (22)] ******************************************************************
+2026-04-23 20:36:02,558 p=74753 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:36:02,561 p=74753 u=dsbear n=ansible | TASK [Разрешение HTTP (порт 80)] ************************************************************
+2026-04-23 20:36:06,183 p=74753 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:36:06,187 p=74753 u=dsbear n=ansible | TASK [Включение UFW] ************************************************************************
+2026-04-23 20:36:10,737 p=74753 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:36:10,740 p=74753 u=dsbear n=ansible | TASK [Копирование конфига сайта] ************************************************************
+2026-04-23 20:36:16,822 p=74753 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:36:16,825 p=74753 u=dsbear n=ansible | TASK [Копирование дефолтного сайта (или нашего)] ********************************************
+2026-04-23 20:36:24,219 p=74753 u=dsbear n=ansible | changed: [web]
+2026-04-23 20:36:24,221 p=74753 u=dsbear n=ansible | TASK [Удаление дефолтного конфига nginx] ****************************************************
+2026-04-23 20:36:27,338 p=74753 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:36:27,341 p=74753 u=dsbear n=ansible | TASK [Включение сайта] **********************************************************************
+2026-04-23 20:36:30,469 p=74753 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:36:30,472 p=74753 u=dsbear n=ansible | TASK [Старт и добавление в автозагрузку] ****************************************************
+2026-04-23 20:36:34,190 p=74753 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:36:34,193 p=74753 u=dsbear n=ansible | TASK [restart] ******************************************************************************
+2026-04-23 20:36:37,913 p=74753 u=dsbear n=ansible | changed: [web]
+2026-04-23 20:36:37,916 p=74753 u=dsbear n=ansible | TASK [Проверка доступности] *****************************************************************
+2026-04-23 20:36:41,728 p=74753 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:36:41,735 p=74753 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 20:36:41,735 p=74753 u=dsbear n=ansible | web                        : ok=13   changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-04-23 20:37:18,968 p=74986 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 20:37:18,986 p=74986 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 20:37:28,873 p=74986 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:37:28,876 p=74986 u=dsbear n=ansible | TASK [Добавление пользователя] **************************************************************
+2026-04-23 20:37:32,413 p=74986 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:37:32,416 p=74986 u=dsbear n=ansible | TASK [Добавление директории] ****************************************************************
+2026-04-23 20:37:35,741 p=74986 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:37:35,743 p=74986 u=dsbear n=ansible | TASK [Разрешение SSH (22)] ******************************************************************
+2026-04-23 20:37:39,355 p=74986 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:37:39,358 p=74986 u=dsbear n=ansible | TASK [Разрешение HTTP (порт 80)] ************************************************************
+2026-04-23 20:37:42,933 p=74986 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:37:42,936 p=74986 u=dsbear n=ansible | TASK [Включение UFW] ************************************************************************
+2026-04-23 20:37:47,460 p=74986 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:37:47,464 p=74986 u=dsbear n=ansible | TASK [Копирование конфига сайта] ************************************************************
+2026-04-23 20:37:53,131 p=74986 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:37:53,135 p=74986 u=dsbear n=ansible | TASK [Копирование дефолтного сайта (или нашего)] ********************************************
+2026-04-23 20:37:58,554 p=74986 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:37:58,558 p=74986 u=dsbear n=ansible | TASK [Удаление дефолтного конфига nginx] ****************************************************
+2026-04-23 20:38:01,660 p=74986 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:38:01,662 p=74986 u=dsbear n=ansible | TASK [Включение сайта] **********************************************************************
+2026-04-23 20:38:05,115 p=74986 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:38:05,119 p=74986 u=dsbear n=ansible | TASK [Старт и добавление в автозагрузку] ****************************************************
+2026-04-23 20:38:09,074 p=74986 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:38:09,077 p=74986 u=dsbear n=ansible | TASK [Проверка доступности] *****************************************************************
+2026-04-23 20:38:12,838 p=74986 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:38:12,846 p=74986 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 20:38:12,846 p=74986 u=dsbear n=ansible | web                        : ok=12   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-04-23 20:44:52,090 p=75619 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 20:44:52,108 p=75619 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 20:45:09,124 p=75619 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:45:09,126 p=75619 u=dsbear n=ansible | TASK [Добавление пользователя] **************************************************************
+2026-04-23 20:45:13,367 p=75619 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:45:13,370 p=75619 u=dsbear n=ansible | TASK [Добавление директории] ****************************************************************
+2026-04-23 20:45:13,385 p=75619 u=dsbear n=ansible | fatal: [web]: FAILED! => 
+  msg: |-
+    The task includes an option with an undefined variable. The error was: 'appuser' is undefined. 'appuser' is undefined
+  
+    The error appears to be in '/home/dsbear/tasks/ansible-practice/playbooks/webserver-setup.yaml': line 31, column 7, but may
+    be elsewhere in the file depending on the exact syntax problem.
+  
+    The offending line appears to be:
+  
+  
+        - name: Добавление директории
+          ^ here
+2026-04-23 20:45:13,386 p=75619 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 20:45:13,386 p=75619 u=dsbear n=ansible | web                        : ok=2    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-23 20:46:05,206 p=75707 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 20:46:05,223 p=75707 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 20:46:15,795 p=75707 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:46:15,798 p=75707 u=dsbear n=ansible | TASK [Добавление пользователя] **************************************************************
+2026-04-23 20:46:19,617 p=75707 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:46:19,620 p=75707 u=dsbear n=ansible | TASK [Добавление директории] ****************************************************************
+2026-04-23 20:46:23,077 p=75707 u=dsbear n=ansible | changed: [web]
+2026-04-23 20:46:23,080 p=75707 u=dsbear n=ansible | TASK [Разрешение SSH (22)] ******************************************************************
+2026-04-23 20:46:27,053 p=75707 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:46:27,056 p=75707 u=dsbear n=ansible | TASK [Разрешение HTTP (порт 80)] ************************************************************
+2026-04-23 20:46:30,747 p=75707 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:46:30,751 p=75707 u=dsbear n=ansible | TASK [Включение UFW] ************************************************************************
+2026-04-23 20:46:35,300 p=75707 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:46:35,304 p=75707 u=dsbear n=ansible | TASK [Копирование конфига сайта] ************************************************************
+2026-04-23 20:46:41,274 p=75707 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:46:41,278 p=75707 u=dsbear n=ansible | TASK [Копирование дефолтного сайта (или нашего)] ********************************************
+2026-04-23 20:46:47,047 p=75707 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:46:47,051 p=75707 u=dsbear n=ansible | TASK [Удаление дефолтного конфига nginx] ****************************************************
+2026-04-23 20:46:50,367 p=75707 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:46:50,370 p=75707 u=dsbear n=ansible | TASK [Включение сайта] **********************************************************************
+2026-04-23 20:46:53,712 p=75707 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:46:53,716 p=75707 u=dsbear n=ansible | TASK [Старт и добавление в автозагрузку] ****************************************************
+2026-04-23 20:46:57,851 p=75707 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:46:57,854 p=75707 u=dsbear n=ansible | TASK [Проверка доступности] *****************************************************************
+2026-04-23 20:47:02,094 p=75707 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:47:02,099 p=75707 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 20:47:02,099 p=75707 u=dsbear n=ansible | web                        : ok=12   changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-04-23 20:48:41,594 p=75964 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 20:48:41,612 p=75964 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 20:48:55,268 p=75964 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:48:55,270 p=75964 u=dsbear n=ansible | TASK [Добавление пользователя] **************************************************************
+2026-04-23 20:48:58,871 p=75964 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:48:58,873 p=75964 u=dsbear n=ansible | TASK [Добавление директории] ****************************************************************
+2026-04-23 20:49:02,108 p=75964 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:49:02,111 p=75964 u=dsbear n=ansible | TASK [Разрешение SSH (22)] ******************************************************************
+2026-04-23 20:49:05,862 p=75964 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:49:05,865 p=75964 u=dsbear n=ansible | TASK [Разрешение HTTP (порт 80)] ************************************************************
+2026-04-23 20:49:09,411 p=75964 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:49:09,415 p=75964 u=dsbear n=ansible | TASK [Включение UFW] ************************************************************************
+2026-04-23 20:49:13,999 p=75964 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:49:14,002 p=75964 u=dsbear n=ansible | TASK [Копирование конфига сайта] ************************************************************
+2026-04-23 20:49:19,643 p=75964 u=dsbear n=ansible | changed: [web]
+2026-04-23 20:49:19,647 p=75964 u=dsbear n=ansible | TASK [Копирование дефолтного сайта (или нашего)] ********************************************
+2026-04-23 20:49:25,091 p=75964 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:49:25,093 p=75964 u=dsbear n=ansible | TASK [Удаление дефолтного конфига nginx] ****************************************************
+2026-04-23 20:49:28,184 p=75964 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:49:28,186 p=75964 u=dsbear n=ansible | TASK [Включение сайта] **********************************************************************
+2026-04-23 20:49:31,290 p=75964 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:49:31,293 p=75964 u=dsbear n=ansible | TASK [Старт и добавление в автозагрузку] ****************************************************
+2026-04-23 20:49:35,053 p=75964 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:49:35,056 p=75964 u=dsbear n=ansible | TASK [Проверка доступности] *****************************************************************
+2026-04-23 20:49:39,072 p=75964 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:49:39,078 p=75964 u=dsbear n=ansible | RUNNING HANDLER [reload nginx] **************************************************************
+2026-04-23 20:49:43,003 p=75964 u=dsbear n=ansible | changed: [web]
+2026-04-23 20:49:43,007 p=75964 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 20:49:43,008 p=75964 u=dsbear n=ansible | web                        : ok=13   changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-04-23 20:51:15,768 p=76205 u=dsbear n=ansible | PLAY [Настройка веб-сервера] ****************************************************************
+2026-04-23 20:51:15,785 p=76205 u=dsbear n=ansible | TASK [Установка nginx] **********************************************************************
+2026-04-23 20:51:25,915 p=76205 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:51:25,918 p=76205 u=dsbear n=ansible | TASK [Добавление пользователя] **************************************************************
+2026-04-23 20:51:29,378 p=76205 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:51:29,380 p=76205 u=dsbear n=ansible | TASK [Добавление директории] ****************************************************************
+2026-04-23 20:51:32,557 p=76205 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:51:32,561 p=76205 u=dsbear n=ansible | TASK [Разрешение SSH (22)] ******************************************************************
+2026-04-23 20:51:36,240 p=76205 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:51:36,244 p=76205 u=dsbear n=ansible | TASK [Разрешение HTTP (порт 80)] ************************************************************
+2026-04-23 20:51:39,837 p=76205 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:51:39,840 p=76205 u=dsbear n=ansible | TASK [Включение UFW] ************************************************************************
+2026-04-23 20:51:44,392 p=76205 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:51:44,395 p=76205 u=dsbear n=ansible | TASK [Копирование конфига сайта] ************************************************************
+2026-04-23 20:51:50,298 p=76205 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:51:50,301 p=76205 u=dsbear n=ansible | TASK [Копирование дефолтного сайта (или нашего)] ********************************************
+2026-04-23 20:51:55,687 p=76205 u=dsbear n=ansible | changed: [web]
+2026-04-23 20:51:55,691 p=76205 u=dsbear n=ansible | TASK [Удаление дефолтного конфига nginx] ****************************************************
+2026-04-23 20:51:58,782 p=76205 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:51:58,785 p=76205 u=dsbear n=ansible | TASK [Включение сайта] **********************************************************************
+2026-04-23 20:52:01,866 p=76205 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:52:01,869 p=76205 u=dsbear n=ansible | TASK [Старт и добавление в автозагрузку] ****************************************************
+2026-04-23 20:52:05,574 p=76205 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:52:05,578 p=76205 u=dsbear n=ansible | TASK [Проверка доступности] *****************************************************************
+2026-04-23 20:52:09,367 p=76205 u=dsbear n=ansible | ok: [web]
+2026-04-23 20:52:09,374 p=76205 u=dsbear n=ansible | PLAY RECAP **********************************************************************************
+2026-04-23 20:52:09,374 p=76205 u=dsbear n=ansible | web                        : ok=12   changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-04-24 11:02:36,793 p=11037 u=dsbear n=ansible | PLAY [Деплой статического сайта] *************************************************************
+2026-04-24 11:02:36,815 p=11037 u=dsbear n=ansible | TASK [Gathering Facts] ***********************************************************************
+2026-04-24 11:02:44,729 p=11037 u=dsbear n=ansible | ok: [web]
+2026-04-24 11:02:44,740 p=11037 u=dsbear n=ansible | TASK [Создание директории] *******************************************************************
+2026-04-24 11:02:47,945 p=11037 u=dsbear n=ansible | ok: [web]
+2026-04-24 11:02:47,966 p=11037 u=dsbear n=ansible | TASK [Копирование сайта] *********************************************************************
+2026-04-24 11:02:54,986 p=11037 u=dsbear n=ansible | changed: [web]
+2026-04-24 11:02:55,003 p=11037 u=dsbear n=ansible | RUNNING HANDLER [reload nginx] ***************************************************************
+2026-04-24 11:02:58,525 p=11037 u=dsbear n=ansible | fatal: [web]: FAILED! => changed=false 
+  msg: 'value of state must be one of: reloaded, restarted, started, stopped, got: reload'
+2026-04-24 11:02:58,527 p=11037 u=dsbear n=ansible | PLAY RECAP ***********************************************************************************
+2026-04-24 11:02:58,527 p=11037 u=dsbear n=ansible | web                        : ok=3    changed=1    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-24 11:03:19,634 p=11140 u=dsbear n=ansible | PLAY [Деплой статического сайта] *************************************************************
+2026-04-24 11:03:19,662 p=11140 u=dsbear n=ansible | TASK [Создание директории] *******************************************************************
+2026-04-24 11:03:22,769 p=11140 u=dsbear n=ansible | ok: [web]
+2026-04-24 11:03:22,780 p=11140 u=dsbear n=ansible | TASK [Копирование сайта] *********************************************************************
+2026-04-24 11:03:27,990 p=11140 u=dsbear n=ansible | ok: [web]
+2026-04-24 11:03:28,013 p=11140 u=dsbear n=ansible | PLAY RECAP ***********************************************************************************
+2026-04-24 11:03:28,013 p=11140 u=dsbear n=ansible | web                        : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-04-24 11:23:13,308 p=12009 u=dsbear n=ansible | ERROR! We were unable to read either as JSON nor YAML, these are the errors we got from each:
+JSON: Expecting value: line 1 column 1 (char 0)
+
+Syntax Error while loading YAML.
+  mapping values are not allowed in this context
+
+The error appears to be in '/home/dsbear/tasks/ansible-practice/playbooks/monitoring-setup.yml': line 40, column 12, but may
+be elsewhere in the file depending on the exact syntax problem.
+
+The offending line appears to be:
+
+    - name: копирование бинаря
+        src: "/tmp/node_exporter-{{ node_exporter_version }}.linux-amd64/node_exporter"
+           ^ here
+We could be wrong, but this one looks like it might be an issue with
+missing quotes. Always quote template expression brackets when they
+start a value. For instance:
+
+    with_items:
+      - {{ foo }}
+
+Should be written as:
+
+    with_items:
+      - "{{ foo }}"
+
+2026-04-24 11:26:19,791 p=12827 u=dsbear n=ansible | playbook: playbooks/monitoring-setup.yml
+2026-04-24 11:26:23,626 p=12830 u=dsbear n=ansible | PLAY [Деплой мониторинга] ********************************************************************
+2026-04-24 11:26:23,655 p=12830 u=dsbear n=ansible | TASK [Создание пользователя] *****************************************************************
+2026-04-24 11:26:29,164 p=12830 u=dsbear n=ansible | changed: [web]
+2026-04-24 11:26:29,175 p=12830 u=dsbear n=ansible | TASK [Скачивание Node Exporter] **************************************************************
+2026-04-24 11:26:33,296 p=12830 u=dsbear n=ansible | changed: [web]
+2026-04-24 11:26:33,308 p=12830 u=dsbear n=ansible | TASK [создание директории] *******************************************************************
+2026-04-24 11:26:36,729 p=12830 u=dsbear n=ansible | [WARNING]: failed to look up user node_exporter. Create user up to this point in real play
+
+2026-04-24 11:26:36,730 p=12830 u=dsbear n=ansible | [WARNING]: failed to look up group node_exporter. Create group up to this point in real play
+
+2026-04-24 11:26:36,730 p=12830 u=dsbear n=ansible | changed: [web]
+2026-04-24 11:26:36,752 p=12830 u=dsbear n=ansible | TASK [Распаковка архива] *********************************************************************
+2026-04-24 11:26:42,863 p=12830 u=dsbear n=ansible | fatal: [web]: FAILED! => changed=false 
+  msg: Source '/tmp/node_exporter.tar.gz' does not exist
+2026-04-24 11:26:42,864 p=12830 u=dsbear n=ansible | PLAY RECAP ***********************************************************************************
+2026-04-24 11:26:42,864 p=12830 u=dsbear n=ansible | web                        : ok=3    changed=3    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-04-24 11:26:52,017 p=13363 u=dsbear n=ansible | PLAY [Деплой мониторинга] ********************************************************************
+2026-04-24 11:26:52,051 p=13363 u=dsbear n=ansible | TASK [Создание пользователя] *****************************************************************
+2026-04-24 11:26:55,863 p=13363 u=dsbear n=ansible | changed: [web]
+2026-04-24 11:26:55,873 p=13363 u=dsbear n=ansible | TASK [Скачивание Node Exporter] **************************************************************
+2026-04-24 11:26:59,739 p=13363 u=dsbear n=ansible | changed: [web]
+2026-04-24 11:26:59,751 p=13363 u=dsbear n=ansible | TASK [создание директории] *******************************************************************
+2026-04-24 11:27:03,038 p=13363 u=dsbear n=ansible | changed: [web]
+2026-04-24 11:27:03,049 p=13363 u=dsbear n=ansible | TASK [Распаковка архива] *********************************************************************
+2026-04-24 11:27:09,534 p=13363 u=dsbear n=ansible | changed: [web]
+2026-04-24 11:27:09,546 p=13363 u=dsbear n=ansible | TASK [копирование бинаря] ********************************************************************
+2026-04-24 11:27:12,971 p=13363 u=dsbear n=ansible | changed: [web]
+2026-04-24 11:27:12,982 p=13363 u=dsbear n=ansible | TASK [создание юнита] ************************************************************************
+2026-04-24 11:27:20,074 p=13363 u=dsbear n=ansible | changed: [web]
+2026-04-24 11:27:20,085 p=13363 u=dsbear n=ansible | TASK [открытие порта для прометея] ***********************************************************
+2026-04-24 11:27:24,068 p=13363 u=dsbear n=ansible | changed: [web]
+2026-04-24 11:27:24,079 p=13363 u=dsbear n=ansible | TASK [Запуск прометея] ***********************************************************************
+2026-04-24 11:27:29,403 p=13363 u=dsbear n=ansible | changed: [web]
+2026-04-24 11:27:29,421 p=13363 u=dsbear n=ansible | TASK [Проверка метрик] ***********************************************************************
+2026-04-24 11:27:32,877 p=13363 u=dsbear n=ansible | ok: [web]
+2026-04-24 11:27:32,907 p=13363 u=dsbear n=ansible | RUNNING HANDLER [reload systemd] *************************************************************
+2026-04-24 11:27:36,626 p=13363 u=dsbear n=ansible | changed: [web]
+2026-04-24 11:27:36,643 p=13363 u=dsbear n=ansible | PLAY RECAP ***********************************************************************************
+2026-04-24 11:27:36,643 p=13363 u=dsbear n=ansible | web                        : ok=10   changed=9    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
